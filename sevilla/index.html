@@ -4254,7 +4254,7 @@ h1 small {
 <div id="modal" hidden></div>
 </div>
 <script>
-const STORY = 'c54b26f1';
+const STORY = '2548f32a';
 /* === versions/sevilla/config.js === */
 /* Datos fijos de esta versión. La versión 2 tiene su propia carpeta con su propio config.js */
 const VERSION = {
@@ -5456,7 +5456,7 @@ function choose(o) {
       if (x.tag && IT && !IT.bad) Object.assign(IT, { c: TAGC[x.tag], g: x.tag });
       why({ ...o, tag: x.tag || o.tag });
       sfx.bad();
-      spend(4);
+      spend(2);
       react('o');
       panel(
         x.r ? speech({ who: o.who, es: x.r, quiet: true }) : null,
@@ -5564,7 +5564,7 @@ function build(o) {
       slip(cap(a.join(' ')), (o.q ? '¿' : '') + cap(sols[0].join(' ')) + (o.q ? '?' : '.'));
       why(o);
       sfx.bad();
-      spend(3);
+      spend(2);
       react('o');
       let best = 0;
       sols.forEach((s) => {
@@ -5701,7 +5701,7 @@ function escribe(o) {
       slip(inp.value.trim(), `${o.pre || ''} ${good1}`.trim());
       why(o);
       sfx.bad();
-      spend(3);
+      spend(2);
       react('o');
       const hint = good1
         .split(' ')
@@ -5882,7 +5882,7 @@ function ficha(o) {
       at = rows.indexOf(bad[0]);
       why({ tag: bad[0].tag || o.tag });
       sfx.bad();
-      spend(3);
+      spend(2);
       react('o');
       dr();
       fb.replaceChildren(
@@ -5959,7 +5959,7 @@ function relato(o) {
         if (IT && !IT.bad) IT.t = `${WHO[o.who].n}: ${fx(q)} → eligió «${fx(x)}», era «${fx(a)}»`;
         err();
         sfx.bad();
-        spend(3);
+        spend(2);
         tip.replaceChildren(pl(clue));
       };
       box.append(
@@ -8766,13 +8766,8 @@ function lookup(w, d, btn) {
   clearTimeout(popT);
   popT = setTimeout(closePop, 7000);
   if (!first || !S || S.train || S.fin) return;
-  // Consultar palabras es lo que queremos que haga: cuestan las primeras de cada capítulo, el resto es gratis
-  S.lk = S.lk || {};
-  S.lk[S.ch] = (S.lk[S.ch] || 0) + 1;
-  if (S.lk[S.ch] <= PAID_WORDS) spend(1);
+  spend(1);
 }
-
-const PAID_WORDS = 6; // por capítulo
 
 const closePop = () => {
   $('#pop').hidden = true;
@@ -14858,7 +14853,7 @@ const letterStep = resumable(
           el('p', { lang: 'es' }, 'Valentina'),
         ),
         pl(
-          `<b>Dotknij słowa, którego nie znasz.</b> Sześć pierwszych słów w rozdziale kosztuje po minucie, reszta jest za darmo. Sprawdzaj śmiało: gra je zapamięta i potem z tobą powtórzy.`,
+          `<b>Dotknij słowa, którego nie znasz.</b> Każde nowe słowo kosztuje minutę. To samo słowo drugi raz sprawdzisz za darmo. Gra zapamięta je i potem z tobą powtórzy.`,
           'tip2',
         ),
         el(
