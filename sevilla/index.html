@@ -6090,11 +6090,18 @@ function clipPlan(t, v) {
 function clipLoad(id) {
   let p = CLIPS.bufs.get(id);
   if (!p) {
-    p = fetch(CLIPDIR + id + '.mp3')
-      .then((r) => {
-        if (!r.ok) throw new Error('clip ' + r.status);
-        return r.arrayBuffer();
-      })
+    // el servidor a veces contesta 503 o se corta la señal: se prueba hasta tres veces antes de rendirse
+    const get = (n) =>
+      fetch(CLIPDIR + id + '.mp3')
+        .then((r) => {
+          if (!r.ok) throw new Error('clip ' + r.status);
+          return r.arrayBuffer();
+        })
+        .catch((e) => {
+          if (!n || /404/.test(e.message)) throw e;
+          return new Promise((ok) => setTimeout(ok, 250)).then(() => get(n - 1));
+        });
+    p = get(2)
       .then((b) => new Promise((ok, no) => AC.decodeAudioData(b, ok, no)))
       .then((b) => {
         // se quita el silencio de los bordes, para poder pegar pedazos
