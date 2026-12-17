@@ -1,4 +1,4 @@
-const C = 'juego-202612172221';
+const C = 'juego-202612172232';
 self.addEventListener('install', (e) => (self.skipWaiting(), e.waitUntil(caches.open(C).then((c) => c.addAll(['./', 'sevilla/'])))));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith('juego-') && x !== C).map((x) => caches.delete(x)))).then(() => clients.claim())));
 self.addEventListener('fetch', (e) => {
