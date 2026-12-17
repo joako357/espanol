@@ -5760,7 +5760,7 @@ function trainState() {
   hud();
 }
 
-const starsFor = (err) => (err <= 1 ? 3 : err <= 3 ? 2 : err <= 6 ? 1 : 0);
+const starsFor = (err) => (err <= 1 ? 3 : err <= 3 ? 2 : err <= 4 ? 1 : 0);
 
 const starRow = (n) =>
   el('div', {
@@ -5890,7 +5890,9 @@ async function arcade(id, want) {
     pl(
       `Pomyłki: ${S.err}. ${
         st < 3
-          ? 'Trzy gwiazdki: najwyżej jedna pomyłka.'
+          ? st
+            ? 'Trzy gwiazdki: najwyżej jedna pomyłka.'
+            : 'Jedna gwiazdka: najwyżej cztery pomyłki.'
           : LV < LEVELS
             ? `Poziom ${LV + 1}: ${g.lv[LV].toLowerCase()}`
             : 'To był ostatni poziom. Gra zaliczona w całości!'
